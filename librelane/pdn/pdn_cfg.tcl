@@ -181,7 +181,7 @@ if { $::env(PDN_CORE_RING) == 1 } {
         add_pdn_connect \
             -grid stdcell_grid \
             -layers "$::env(PDN_CORE_VERTICAL_LAYER) Metal2"
-        
+
         add_pdn_connect \
             -grid stdcell_grid \
             -layers "$::env(PDN_CORE_HORIZONTAL_LAYER) Metal2"
@@ -189,29 +189,4 @@ if { $::env(PDN_CORE_RING) == 1 } {
     } else {
         throw APPLICATION "PDN_CORE_RING cannot be used when PDN_MULTILAYER is set to false."
     }
-}
-
-define_pdn_grid \
-    -macro \
-    -default \
-    -name macro \
-    -starts_with POWER \
-    -halo "$::env(PDN_HORIZONTAL_HALO) $::env(PDN_VERTICAL_HALO)"
-
-add_pdn_connect \
-    -grid macro \
-    -layers "$::env(PDN_VERTICAL_LAYER) $::env(PDN_HORIZONTAL_LAYER)"
-
-puts "$::env(SRAM_DEFINE)"
-if { [info exists ::env(SRAM_DEFINE)] } {
-    if {$::env(SRAM_DEFINE) == "SRAM_gf180mcu_ocd_ip_sram"} {
-        # Config for 3V3 SRAM
-        source [file join [file dirname [info script]] "pdn_3v3_sram.tcl"]
-    } else {
-        # Config for 5V SRAM
-        source [file join [file dirname [info script]] "pdn_5v_sram.tcl"]
-    }
-} else {
-    # Config for 5V SRAM
-    source [file join [file dirname [info script]] "pdn_5v_sram.tcl"]
 }
