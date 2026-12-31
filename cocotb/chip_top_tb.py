@@ -141,7 +141,7 @@ def chip_top_runner():
         pass
 
     if sim == "verilator":
-        build_args = ["--timing", "--trace", "--trace-fst", "--trace-structs"]
+        build_args = ["--timing", "--trace", "--trace-fst", "--trace-structs", "--Wno-SPECIFYIGN"]
 
     runner = get_runner(sim)
     runner.build(
